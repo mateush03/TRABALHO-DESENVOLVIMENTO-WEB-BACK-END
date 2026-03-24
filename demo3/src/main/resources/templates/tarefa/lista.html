@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<h1>Lista de Tarefas</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Data Entrega</th>
+            <th>Responsável</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="tarefa : ${tarefas}">
+            <td th:text="${tarefa.id}"></td>
+            <td th:text="${tarefa.nome}"></td>
+            <td th:text="${tarefa.dataEntrega}"></td>
+            <td th:text="${tarefa.responsavel}"></td>
+            <td>
+                <a th:href="@{/tarefas/editar/{id}(id=${tarefa.id})}">Editar</a> |
+                <a th:href="@{/tarefas/excluir/{id}(id=${tarefa.id})}">Excluir</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/tarefas/cadastro}">Nova Tarefa</a></p>
+
+<div>&copy; 2024 modelo estático</div>
+
+</body>
+</html>
